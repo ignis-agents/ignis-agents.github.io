@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ignis · 一站式 Agent 开发平台</title>
+<meta name="description" content="在基于 VS Code 的工作区里编写、调试、编排和部署 Agent。探索 Ignis 交互原型。">
+<link rel="icon" href="ignis.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f3;color:#211d19;font:16px/1.65 'PingFang SC','Microsoft Yahei',sans-serif}
+header,footer,main{width:min(89%,1320px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+header{height:92px;border-bottom:1px solid #dedbd4}
+a{color:inherit;text-decoration:none}
+a:hover{color:#ce390c}
+.brand{display:flex;align-items:center;font:800 32px/1 'Avenir Next',sans-serif;letter-spacing:-1.5px}
+img{width:50px;margin-right:6px}
+nav{display:flex;gap:32px;font-size:15px;font-weight:600}
+main{min-height:max(650px,calc(100svh - 172px));gap:4%;padding:80px 0 125px}
+.hero{flex:1}
+small,footer,.studio{font:13px/1.6 'SFMono-Regular',Menlo,monospace}
+small{color:#a83210;letter-spacing:1px}
+small:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#fa501f;margin-right:10px}
+h1{font-size:clamp(41px,4.6vw,72px);line-height:1.19;letter-spacing:-.055em;margin:24px 0}
+em{color:#dc400d;font-style:normal}
+p{color:#655f59;font-size:18px;max-width:24em;margin:0 0 32px}
+.cta{background:#211d19;color:white;padding:13px 23px;display:inline-block;border-radius:8px;font-weight:600}
+.cta:hover{background:#cb390c;color:white}
+.studio{width:52%;border-radius:15px;background:#201f20;color:#f2efea;box-shadow:0 30px 60px -24px #442a1b66;overflow:hidden;border:1px solid #383432}
+.bar,.status{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:#2a292a;color:#cbc6c0;font-size:12px}
+.bar span{letter-spacing:3px;color:#958d87}
+.steps{display:flex;border-bottom:1px solid #393636}
+button{background:none;border:0;cursor:pointer;font:inherit;color:#c3bfbc;padding:16px 0;width:25%;border-bottom:2px solid transparent}
+button:hover,button[aria-pressed=true]{color:#ff9267;background:#332824;border-color:#ff713c}
+.file{color:#aaa49f;padding:22px 6% 8px}
+pre{margin:0;padding:8px 6%;font:clamp(12px,1.04vw,16px)/1.95 Menlo,monospace;min-height:16em;white-space:pre-wrap;overflow-wrap:anywhere}
+b{color:#ff9169;font-weight:500}
+i{color:#b9d9b0;font-style:normal}
+.output{border-top:1px solid #3c3835;padding:18px 6%;color:#e5e1da}
+.status{padding:7px 18px}
+footer{height:80px;border-top:1px solid #d8d1c8;color:#62584e}
+svg{position:absolute;left:0;bottom:0;width:100%;height:40%;z-index:-1}
+body{position:relative;isolation:isolate}
+@media(max-width:900px){
+main{display:block;padding:54px 0 90px}.studio{width:100%;margin-top:44px}h1{font-size:clamp(38px,9vw,64px)}p{font-size:16px}header{height:76px}nav{gap:14px;font-size:13px}.brand{font-size:26px}img{width:38px}.bar{padding:12px}.bar span{letter-spacing:0}footer{font-size:11px}svg{height:22%}}
+</style>
+<header><a class="brand" href="./"><img src="ignis.png" alt="">Ignis</a>
+<nav><a href="#preview">交互预览</a><a href="https://github.com/ignis-agents">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<small>IGNIS STUDIO　/　开发中</small>
+<h1>从第一行代码<br>到 <em>Agent 上线</em></h1>
+<p>一站式 Agent 开发平台。我们正在把编写、调试、编排和部署，带进你熟悉的 VS Code 工作区。</p>
+<a class="cta" href="https://github.com/ignis-agents/ignis">在 GitHub 关注项目　↗</a>
+</section>
+<section class="studio" id="preview" aria-label="交互原型">
+<div class="bar"><span>● ● ●</span> Ignis　/　daily-brief <b>交互原型</b></div>
+<div class="steps"><button aria-pressed="true">01 编写</button><button aria-pressed="false">02 调试</button><button aria-pressed="false">03 编排</button><button aria-pressed="false">04 部署</button></div>
+<div aria-live="polite">
+<div class="file"></div><pre></pre>
+<div class="output"></div></div>
+<div class="status"><span>⑂ main</span>示例数据 · 未连接运行环境</div>
+</section>
+</main>
+<footer>© Ignis Agents<a href="https://github.com/ignis-agents/ignis/issues">提出建议 ↗</a></footer>
+<svg aria-hidden="true" viewBox="0 0 1440 360" preserveAspectRatio="none"></svg>
+<script>
+const scenes=[
+['agents / brief.yaml','<b>name:</b> daily-brief\n<b>role:</b> <i>技术简报编辑</i>\n<b>tools:</b>\n  - read_feed\n  - save_note\n<b>prompt:</b> <i>提取今天的三条技术动态，附上来源。</i>','已定义简报任务和两个工具'],
+['debug / trace.log','<b>09:00:00</b>  run daily-brief\n<b>09:00:01</b>  read_feed → 12 条动态\n<b>09:00:02</b>  filter → 4 条当天发布\n<b>09:00:03</b>  rank → 3 条精选\n<b>09:00:04</b>  save_note → brief.md\n<i>✓ 3 / 3 来源可追溯</i>','单次调试完成，用时 4 秒'],
+['flows / morning.yaml','<b>workflow:</b> morning\n<b>steps:</b>\n  - <i>daily-brief</i>   # 生成简报\n  - <i>fact-check</i>    # 对照原文\n  - <i>editor</i>        # 校对文稿\n<b>on_error:</b> pause','三个 Agent 将依次处理同一份简报'],
+['deploy / schedule.yaml','<b>workflow:</b> morning\n<b>target:</b> staging\n<b>schedule:</b> <i>"0 9 * * *"</i>\n<b>timezone:</b> Asia/Shanghai\n<b>output:</b> notes/brief.md\n<b>retry:</b> 2','预计每天北京时间 09:00 在测试环境运行']
+]
+const buttons=document.querySelectorAll('button')
+function show(n){
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===n))
+ const [file,code,result]=scenes[n]
+ document.querySelector('.file').textContent=file
+ document.querySelector('pre').innerHTML=code
+ document.querySelector('.output').innerHTML='<b>❯_　</b>'+result
+}
+buttons.forEach((b,j)=>b.onclick=()=>show(j))
+show(0)
+for(let j=0;j<37;j++){
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path')
+ path.setAttribute('d','M-20 '+(112+j*4)+' C450 '+(450-j*6)+' 950 '+(20+j*10)+' 1460 '+(j*6))
+ path.setAttribute('style','fill:none;stroke:#fb662b;opacity:.29')
+ document.querySelector('svg').append(path)
+}
+</script>
+</html>
