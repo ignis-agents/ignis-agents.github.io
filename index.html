@@ -23,20 +23,33 @@ small:before{content:'';display:inline-block;width:8px;height:8px;border-radius:
 h1{font-size:clamp(41px,4.6vw,72px);line-height:1.19;letter-spacing:-.055em;margin:24px 0}
 em{color:#dc400d;font-style:normal}
 p{color:#655f59;font-size:18px;max-width:24em;margin:0 0 32px}
-.cta{background:#211d19;color:white;padding:13px 23px;display:inline-block;border-radius:8px;font-weight:600}
-.cta:hover{background:#cb390c;color:white}
+.cta{width:auto;border:0;cursor:pointer;font:inherit;background:#211d19;color:white;padding:13px 23px;display:inline-block;border-radius:8px;font-weight:600}
+.cta:hover{color:white;background:#cb390c}
 .studio{width:52%;border-radius:15px;background:#201f20;color:#f2efea;box-shadow:0 30px 60px -24px #442a1b66;overflow:hidden;border:1px solid #383432}
 .bar,.status{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:#2a292a;color:#cbc6c0;font-size:12px}
 .bar span{letter-spacing:3px;color:#958d87}
 .steps{display:flex;border-bottom:1px solid #393636}
-button{background:none;border:0;cursor:pointer;font:inherit;color:#c3bfbc;padding:16px 0;width:25%;border-bottom:2px solid transparent}
-button:hover,button[aria-pressed=true]{color:#ff9267;background:#332824;border-color:#ff713c}
+.steps button{background:none;border:0;cursor:pointer;font:inherit;color:#c3bfbc;padding:16px 0;width:25%;border-bottom:2px solid transparent}
+.steps button:hover,.steps button[aria-pressed=true]{color:#ff9267;background:#332824;border-color:#ff713c}
 .file{color:#aaa49f;padding:22px 6% 8px}
 pre{margin:0;padding:8px 6%;font:clamp(12px,1.04vw,16px)/1.95 Menlo,monospace;min-height:16em;white-space:pre-wrap;overflow-wrap:anywhere}
 b{color:#ff9169;font-weight:500}
 i{color:#b9d9b0;font-style:normal}
 .output{border-top:1px solid #3c3835;padding:18px 6%;color:#e5e1da}
 .status{padding:7px 18px}
+#availability{display:block;color:#655f59;font-size:14px;margin-top:12px}
+dialog{width:min(92%,520px);padding:clamp(20px,5vw,36px);color:inherit;background:#faf8f3;border:none;border-radius:18px;box-shadow:0 24px 90px #211d1940;max-height:85dvh;overflow:auto}
+dialog::backdrop{background:#17131080}
+dialog form{float:right}
+.close{cursor:pointer;border:1px solid #dedbd4;color:inherit;background:transparent;border-radius:50%;width:36px;height:36px;font-size:22px}
+.close:hover{background:#ede8de}
+dialog h2{font-size:28px;line-height:1.25;margin:12px 0}
+dialog p{font-size:15px;max-width:none;margin:0 0 20px}
+dialog a{font-size:14px;font-weight:600}
+.assets a{border-top:1px solid #dedbd4;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:15px 0}
+.assets span{overflow-wrap:anywhere}
+.assets strong{white-space:nowrap;color:#be380c}
+.release-link{display:block;border-top:1px solid #dedbd4;padding-top:16px}
 footer{height:80px;border-top:1px solid #d8d1c8;color:#62584e}
 svg{position:absolute;left:0;bottom:0;width:100%;height:40%;z-index:-1}
 body{position:relative;isolation:isolate}
@@ -50,7 +63,9 @@ main{display:block;padding:54px 0 90px}.studio{width:100%;margin-top:44px}h1{fon
 <small>IGNIS STUDIO　/　开发中</small>
 <h1>从第一行代码<br>到 <em>Agent 上线</em></h1>
 <p>一站式 Agent 开发平台。我们正在把编写、调试、编排和部署，带进你熟悉的 VS Code 工作区。</p>
-<a class="cta" href="https://github.com/ignis-agents/ignis">在 GitHub 关注项目　↗</a>
+<button class="cta" type="button" aria-haspopup="dialog" aria-controls="downloads" aria-describedby="availability">下载 Ignis　↓</button>
+<span id="availability" role="status">正在检查正式版…</span>
+<noscript><style>.cta,#availability{display:none}</style><a href="https://github.com/ignis-agents/ignis-agents.github.io/releases">前往 GitHub 查看发行版本 ↗</a></noscript>
 </section>
 <section class="studio" id="preview" aria-label="交互原型">
 <div class="bar"><span>● ● ●</span> Ignis　/　daily-brief <b>交互原型</b></div>
@@ -61,16 +76,86 @@ main{display:block;padding:54px 0 90px}.studio{width:100%;margin-top:44px}h1{fon
 <div class="status"><span>⑂ main</span>示例数据 · 未连接运行环境</div>
 </section>
 </main>
-<footer>© Ignis Agents<a href="https://github.com/ignis-agents/ignis/issues">提出建议 ↗</a></footer>
+<dialog id="downloads" aria-labelledby="download-title" aria-describedby="download-note">
+<form method="dialog"><button class="close" aria-label="关闭" autofocus>×</button></form>
+<small>IGNIS　/　DESKTOP</small>
+<h2 id="download-title">下载 Ignis</h2>
+<p id="download-note" role="status">正在检查正式版…</p>
+<div class="assets"></div>
+<a class="release-link" href="https://github.com/ignis-agents/ignis-agents.github.io/releases" target="_blank" rel="noopener">在 GitHub 查看所有版本 ↗</a>
+</dialog>
+<footer>© Ignis Agents<a href="https://github.com/ignis-agents/ignis-agents.github.io/issues">提出建议 ↗</a></footer>
 <svg aria-hidden="true" viewBox="0 0 1440 360" preserveAspectRatio="none"></svg>
 <script>
+const downloads=document.querySelector('#downloads')
+const availability=document.querySelector('#availability')
+const note=document.querySelector('#download-note')
+const assets=document.querySelector('.assets')
+const repo='ignis-agents/ignis-agents.github.io'
+function setStatus(label,description){
+ availability.textContent=label
+ note.textContent=description
+}
+function isInstaller(file){
+ // Portable archives use Ignis-<platform>-<architecture>, e.g. Ignis-macOS-arm64.zip.
+ const native=/\.(dmg|pkg|exe|msi|msix|appimage|deb|rpm)$/i.test(file.name)
+ const portable=/^Ignis-(macOS|darwin|win|windows|linux)-(arm64|x64|x86_64|universal)\.(zip|tar\.(gz|xz))$/i.test(file.name)
+ return (native||portable) && file.state==='uploaded' && file.size>0 &&
+  file.browser_download_url?.startsWith('https://github.com/'+repo+'/releases/download/')
+}
+let retry=false
+async function checkRelease(){
+ retry=false
+ const controller=new AbortController()
+ const timeout=setTimeout(()=>controller.abort(),8000)
+ try{
+  const response=await fetch('https://api.github.com/repos/'+repo+'/releases/latest',{signal:controller.signal})
+  if(response.status===404){
+   setStatus('正式版尚未发布','Ignis 桌面应用仍在开发中。正式版发布后，你可以在这里选择适合自己电脑的安装包。')
+   return
+  }
+  if(!response.ok)throw new Error('Release lookup failed')
+  const release=await response.json()
+  if(release.draft||release.prerelease)throw new Error('Expected stable release')
+  const files=release.assets.filter(isInstaller)
+  if(!files.length){
+   setStatus('暂无可下载的安装包','当前正式版暂未提供桌面安装包，请稍后再来查看。')
+   return
+  }
+  setStatus('正式版 · '+release.tag_name,release.tag_name+' · 请按操作系统和处理器架构选择安装包。')
+  for(const file of files){
+   const link=document.createElement('a')
+   const name=document.createElement('span')
+   const size=document.createElement('strong')
+   name.textContent=file.name
+   size.textContent=(file.size/1048576).toFixed(1)+' MB ↓'
+   link.href=file.browser_download_url
+   link.append(name,size)
+   assets.append(link)
+  }
+ }catch{
+  retry=true
+  setStatus('暂时无法获取版本信息','暂时无法获取下载列表，请前往 GitHub 查看发行版本，或关闭后重试。')
+ }finally{
+  clearTimeout(timeout)
+ }
+}
+document.querySelector('.cta').onclick=()=>{
+ downloads.showModal()
+ if(retry){
+  setStatus('正在检查正式版…','正在检查正式版…')
+  checkRelease()
+ }
+}
+checkRelease()
+
 const scenes=[
 ['agents / brief.yaml','<b>name:</b> daily-brief\n<b>role:</b> <i>技术简报编辑</i>\n<b>tools:</b>\n  - read_feed\n  - save_note\n<b>prompt:</b> <i>提取今天的三条技术动态，附上来源。</i>','已定义简报任务和两个工具'],
 ['debug / trace.log','<b>09:00:00</b>  run daily-brief\n<b>09:00:01</b>  read_feed → 12 条动态\n<b>09:00:02</b>  filter → 4 条当天发布\n<b>09:00:03</b>  rank → 3 条精选\n<b>09:00:04</b>  save_note → brief.md\n<i>✓ 3 / 3 来源可追溯</i>','单次调试完成，用时 4 秒'],
 ['flows / morning.yaml','<b>workflow:</b> morning\n<b>steps:</b>\n  - <i>daily-brief</i>   # 生成简报\n  - <i>fact-check</i>    # 对照原文\n  - <i>editor</i>        # 校对文稿\n<b>on_error:</b> pause','三个 Agent 将依次处理同一份简报'],
 ['deploy / schedule.yaml','<b>workflow:</b> morning\n<b>target:</b> staging\n<b>schedule:</b> <i>"0 9 * * *"</i>\n<b>timezone:</b> Asia/Shanghai\n<b>output:</b> notes/brief.md\n<b>retry:</b> 2','预计每天北京时间 09:00 在测试环境运行']
 ]
-const buttons=document.querySelectorAll('button')
+const buttons=document.querySelectorAll('.steps button')
 function show(n){
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===n))
  const [file,code,result]=scenes[n]
