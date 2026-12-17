@@ -64,8 +64,8 @@ main{display:block;padding:54px 0 90px}.studio{width:100%;margin-top:44px}h1{fon
 <h1>从第一行代码<br>到 <em>Agent 上线</em></h1>
 <p>一站式 Agent 开发平台。我们正在把编写、调试、编排和部署，带进你熟悉的 VS Code 工作区。</p>
 <button class="cta" type="button" aria-haspopup="dialog" aria-controls="downloads" aria-describedby="availability">下载 Ignis　↓</button>
-<span id="availability" role="status">正在检查正式版…</span>
-<noscript><style>.cta,#availability{display:none}</style><a href="https://github.com/ignis-agents/ignis-agents.github.io/releases">前往 GitHub 查看发行版本 ↗</a></noscript>
+<span id="availability" role="status">正式版 · v0.0.8</span>
+<noscript><style>.cta{display:none}</style><a href="https://github.com/ignis-agents/ignis-agents.github.io/releases">前往 GitHub 查看发行版本 ↗</a></noscript>
 </section>
 <section class="studio" id="preview" aria-label="交互原型">
 <div class="bar"><span>● ● ●</span> Ignis　/　daily-brief <b>交互原型</b></div>
@@ -80,74 +80,17 @@ main{display:block;padding:54px 0 90px}.studio{width:100%;margin-top:44px}h1{fon
 <form method="dialog"><button class="close" aria-label="关闭" autofocus>×</button></form>
 <small>IGNIS　/　DESKTOP</small>
 <h2 id="download-title">下载 Ignis</h2>
-<p id="download-note" role="status">正在检查正式版…</p>
-<div class="assets"></div>
+<p id="download-note" role="status">v0.0.8 · 请按操作系统和处理器架构选择安装包。</p>
+<div class="assets">
+<a href="https://github.com/ignis-agents/ignis-agents.github.io/releases/download/v0.0.8/Ignis-macOS-arm64.zip"><span>Ignis-macOS-arm64.zip</span><strong>551.8 MB ↓</strong></a>
+</div>
 <a class="release-link" href="https://github.com/ignis-agents/ignis-agents.github.io/releases" target="_blank" rel="noopener">在 GitHub 查看所有版本 ↗</a>
 </dialog>
 <footer>© Ignis Agents<a href="https://github.com/ignis-agents/ignis-agents.github.io/issues">提出建议 ↗</a></footer>
 <svg aria-hidden="true" viewBox="0 0 1440 360" preserveAspectRatio="none"></svg>
 <script>
 const downloads=document.querySelector('#downloads')
-const availability=document.querySelector('#availability')
-const note=document.querySelector('#download-note')
-const assets=document.querySelector('.assets')
-const repo='ignis-agents/ignis-agents.github.io'
-function setStatus(label,description){
- availability.textContent=label
- note.textContent=description
-}
-function isInstaller(file){
- // Portable archives use Ignis-<platform>-<architecture>, e.g. Ignis-macOS-arm64.zip.
- const native=/\.(dmg|pkg|exe|msi|msix|appimage|deb|rpm)$/i.test(file.name)
- const portable=/^Ignis-(macOS|darwin|win|windows|linux)-(arm64|x64|x86_64|universal)\.(zip|tar\.(gz|xz))$/i.test(file.name)
- return (native||portable) && file.state==='uploaded' && file.size>0 &&
-  file.browser_download_url?.startsWith('https://github.com/'+repo+'/releases/download/')
-}
-let retry=false
-async function checkRelease(){
- retry=false
- const controller=new AbortController()
- const timeout=setTimeout(()=>controller.abort(),8000)
- try{
-  const response=await fetch('https://api.github.com/repos/'+repo+'/releases/latest',{signal:controller.signal})
-  if(response.status===404){
-   setStatus('正式版尚未发布','Ignis 桌面应用仍在开发中。正式版发布后，你可以在这里选择适合自己电脑的安装包。')
-   return
-  }
-  if(!response.ok)throw new Error('Release lookup failed')
-  const release=await response.json()
-  if(release.draft||release.prerelease)throw new Error('Expected stable release')
-  const files=release.assets.filter(isInstaller)
-  if(!files.length){
-   setStatus('暂无可下载的安装包','当前正式版暂未提供桌面安装包，请稍后再来查看。')
-   return
-  }
-  setStatus('正式版 · '+release.tag_name,release.tag_name+' · 请按操作系统和处理器架构选择安装包。')
-  for(const file of files){
-   const link=document.createElement('a')
-   const name=document.createElement('span')
-   const size=document.createElement('strong')
-   name.textContent=file.name
-   size.textContent=(file.size/1048576).toFixed(1)+' MB ↓'
-   link.href=file.browser_download_url
-   link.append(name,size)
-   assets.append(link)
-  }
- }catch{
-  retry=true
-  setStatus('暂时无法获取版本信息','暂时无法获取下载列表，请前往 GitHub 查看发行版本，或关闭后重试。')
- }finally{
-  clearTimeout(timeout)
- }
-}
-document.querySelector('.cta').onclick=()=>{
- downloads.showModal()
- if(retry){
-  setStatus('正在检查正式版…','正在检查正式版…')
-  checkRelease()
- }
-}
-checkRelease()
+document.querySelector('.cta').onclick=()=>downloads.showModal()
 
 const scenes=[
 ['agents / brief.yaml','<b>name:</b> daily-brief\n<b>role:</b> <i>技术简报编辑</i>\n<b>tools:</b>\n  - read_feed\n  - save_note\n<b>prompt:</b> <i>提取今天的三条技术动态，附上来源。</i>','已定义简报任务和两个工具'],
